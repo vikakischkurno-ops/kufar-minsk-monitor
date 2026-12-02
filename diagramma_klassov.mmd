@@ -1,0 +1,86 @@
+classDiagram
+    class Ad {
+        title
+        price
+        rooms
+        _url
+        url
+    }
+    class Filtr {
+        _max_price
+        max_price
+        podhodit(ad)
+    }
+    class FiltrPoKomnatam {
+        _how_rooms
+        how_rooms
+        podhodit(ad)
+    }
+    class AdDatabase {
+        _connection
+        exists(url)
+        is_empty()
+        save(ad)
+        commit()
+        close()
+    }
+    class IstochnikKufar {
+        url
+        daty
+        poluchit_stranicu(cursor)
+    }
+    class Monitor {
+        okno
+        proverka
+        uvedomitel
+        ochered
+        interval
+        zapustit(cena, komnaty)
+        proverit()
+        peredat_rezultat(rezultat)
+        vypolnit_proverku()
+        proverit_zavershenie()
+        ostanovit()
+        zakryt()
+    }
+    class Uvedomitel {
+        okno
+        uvedomlenie
+        pokazat(kolichestvo)
+        podnyat()
+    }
+    class WindowApp {
+        monitor
+        uvedomitel
+        rezultat
+        tekuschie_filtry
+        sozdat_paneli()
+        sozdat_filtry()
+        sozdat_spisok()
+        zapustit_proverku()
+        pokazat_rezultat()
+        zapomnit_prokrutku()
+        vosstanovit_prokrutku(verhnyaya_stroka)
+        otkryt_obyavlenie(event)
+        pokazat_sostoyanie(rabotaet, text)
+        ostanovit_monitor()
+        zakryt()
+    }
+    class CTk {
+        <<library>>
+    }
+    Filtr <|-- FiltrPoKomnatam
+    CTk <|-- WindowApp
+    WindowApp *-- Monitor : создаёт и содержит
+    WindowApp *-- Uvedomitel : создаёт и содержит
+    Monitor --> WindowApp : обновляет
+    Monitor --> Uvedomitel : вызывает
+    Uvedomitel --> WindowApp : родитель окна
+    IstochnikKufar ..> Ad : создаёт
+    Filtr ..> Ad : проверяет
+    AdDatabase ..> Ad : сохраняет
+    WindowApp ..> Ad : показывает
+    note for Ad "url: свойство только для чтения"
+    note for Filtr "max_price: свойство только для чтения"
+    note for FiltrPoKomnatam "how_rooms: свойство только для чтения"
+    note for Monitor "proverka — функция proverit_obyavleniya из monitor.py; выбирает один из двух фильтров"
